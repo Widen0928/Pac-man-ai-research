@@ -1,72 +1,83 @@
-# Pac-Man 智能体：搜索规划与对抗决策
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-莫纳什大学《人工智能基础》课程项目，个人独立完成。项目包含两个任务：
+# FIT5047 Pacman AI Project
 
-- Q1(c)：在迷宫中高效吃完所有可到达的豆子
-- Q2：在有鬼的地图里，用对抗搜索实现更强的 Pac-Man 智能体
+This repository documents a Pacman AI project completed for FIT5047. The project focuses on two core tasks:
 
-做法上结合了经典搜索算法、启发式设计、缓存和针对迷宫结构的预处理，同时兼顾解的质量和运行时间。
+- Q1(c): collecting all reachable food dots efficiently in maze layouts
+- Q2: building a stronger Pacman agent for ghost-filled environments using adversarial search
 
-## 文件说明
+The work combines classical AI search, heuristic design, caching, and maze-aware preprocessing to improve both solution quality and runtime performance.
 
-| 文件 | 内容 |
-| --- | --- |
-| `q1a_problem.py` / `q1a_solver.py` | Q1(a) 问题定义与求解器 |
-| `q1b_problem.py` / `q1b_solver.py` | Q1(b) 问题定义与求解器 |
-| `q1c_problem.py` / `q1c_solver.py` | Q1(c) 多目标吃豆问题与混合搜索求解器 |
-| `q2Agent.py` | Q2 对抗环境下的 Alpha-Beta 智能体 |
+## Project Summary
 
-## 思路
+The project explores how search-based methods can be adapted to different Pacman problem settings.
 
-### Q1(c)：混合式吃豆搜索
+For food collection, the solver uses a hybrid strategy: it attempts exact A* search when the maze is small enough, and switches to approximate route construction when exact planning becomes too expensive. This makes the agent more practical under strict time limits.
 
-- 状态 = Pac-Man 当前位置 + 剩余豆子集合
-- 用 BFS 预处理找出可到达的豆子，并复用最短路距离
-- 地图较小时直接跑精确 A*，用最小生成树（MST）作为启发式下界
-- 地图较大、精确 A* 太慢时，改用近似路线构造
-- 用局部搜索（2-opt、Beam Search）结合得分继续优化路线
+For the adversarial Pacman task, the agent uses iterative deepening alpha-beta search supported by BFS-based topology preprocessing, cached route information, repeated-state reuse, and an adaptive heuristic evaluation function.
 
-### Q2：Alpha-Beta 智能体
+## Key Ideas
 
-- 迭代加深的 Alpha-Beta 搜索，在时限内尽量搜得更深
-- 用 BFS 预处理迷宫拓扑和路径距离
-- 对重复出现的状态做缓存（类似置换表）
-- 评估函数根据豆子、鬼、能量豆和局面动态调整权重
-- 决策时间快用完时，启用紧急回退策略
+### Q1(c): Hybrid Food Search
 
-## 结果
+- Represents each state as Pacman's position plus the set of remaining food dots
+- Uses BFS preprocessing to identify reachable food and reuse shortest-path information
+- Runs exact A* on smaller instances
+- Uses MST-based lower bounds to strengthen the A* heuristic
+- Falls back to approximate planning on larger maps
+- Refines candidate tours with local search and score-aware improvement
+
+### Q2: Alpha-Beta Pacman Agent
+
+- Uses iterative deepening alpha-beta search for time-aware decision making
+- Preprocesses the maze with BFS to capture topology and route distances
+- Reuses information across repeated states with a transposition-table-like cache
+- Applies adaptive heuristic weighting based on food, ghosts, capsules, and game context
+- Includes emergency fallback behaviour when decision time is nearly exhausted
+
+## Reported Results
 
 ### Q1(c)
 
-- 小地图和大地图上，只要豆子可达都能吃完
-- 精确 A* 太慢时仍能在时限内给出可行路线
-- 先过滤掉不可达的豆子，无法通关的地图也能合理处理
+The hybrid food-search solver was reported to:
 
-部分地图结果：
+- win on small and large reachable layouts
+- stay effective when exact A* becomes too slow
+- handle unwinnable layouts more sensibly by filtering unreachable food
 
-- `q1c_tinySearch`：通关，得分 573
-- `q1c_boxSearch`：通关，得分 740
-- `q1c_openSearch`：通关，得分 1301
-- `q1c_mediumSearch`：通关，得分 1426
-- `q1c_bigSearch`：通关，得分 2434
+Representative reported outcomes include:
+
+- `q1c_tinySearch`: win, score 573
+- `q1c_boxSearch`: win, score 740
+- `q1c_openSearch`: win, score 1301
+- `q1c_mediumSearch`: win, score 1426
+- `q1c_bigSearch`: win, score 2434
 
 ### Q2
 
-- 平均得分：`2616.6`
-- 胜场：`34/35`
+The final Q2 agent was reported to achieve:
 
-在 `contestClassic`、`mediumClassic2`、`originalClassic`、`trickyClassic` 等地图组上表现较好。
+- average score: `2616.6`
+- wins: `34/35`
 
-## 涉及的技术
+Family-level results from the report include strong performance on `contestClassic`, `mediumClassic2`, `originalClassic`, and `trickyClassic`.
 
-- A* 搜索
-- 广度优先搜索（BFS）
-- 基于最小生成树（MST）的启发式
-- Alpha-Beta 剪枝
-- 迭代加深
-- 状态缓存
-- 自适应评估函数
 
-## 作者
+If Pacman source code, agents, or evaluation scripts are added later, this README can be extended with setup and usage instructions.
 
-候家宽（Jia Kuan Hou）· 莫纳什大学
+## Technical Focus
+
+- A* search
+- breadth-first search (BFS)
+- minimum spanning tree (MST) heuristic design
+- alpha-beta pruning
+- iterative deepening
+- state caching
+- adaptive evaluation functions
+
+## Author
+
+Jia Kuan Hou  
+Monash University  
+FIT5047
