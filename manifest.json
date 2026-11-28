@@ -1,0 +1,53 @@
+{
+  "roots": [
+    "/Users/houjiakuan/Documents/Codex/2026-11-18/cha/outputs/github-migration/Pac-man-ai-research"
+  ],
+  "files": [
+    {
+      "path": "sources/0/q1c_solver.py",
+      "bytes": 44524,
+      "sha256": "a0e2a4074c6737d9e6ad74bdda3973177f5a012ff1cbca387c3ea84d3fcdec86"
+    },
+    {
+      "path": "sources/0/q1c_problem.py",
+      "bytes": 5107,
+      "sha256": "4039c35070fc242bfdfeade3ac4512e77c8b6c57d5ad80eaf109175badaeef20"
+    },
+    {
+      "path": "sources/0/q1b_solver.py",
+      "bytes": 6713,
+      "sha256": "417b7214c43bd3b8cbba271147626c8d9dcf213ea9ec3cbb4279f20c9de8ad47"
+    },
+    {
+      "path": "sources/0/q2Agent.py",
+      "bytes": 26866,
+      "sha256": "2a519e85426cb93981c7156305824facfe4f607a01f63cd154dfb341f2d13e1d"
+    },
+    {
+      "path": "sources/0/q1a_problem.py",
+      "bytes": 4232,
+      "sha256": "cddc576690bdb5ebd55772e7c21db3fac3418af8e034c2767fadb4275d0ea091"
+    },
+    {
+      "path": "sources/0/README.md",
+      "bytes": 3097,
+      "sha256": "f98d2e670216d5a454ec3346691b38143babf6f3095785195b265ffdf0792a1a"
+    },
+    {
+      "path": "sources/0/q1b_problem.py",
+      "bytes": 7674,
+      "sha256": "487991d700ebff90771a82fdb28b3435c2fca20c8798b4f820cbdaeafbb0fab1"
+    },
+    {
+      "path": "sources/0/q1a_solver.py",
+      "bytes": 6063,
+      "sha256": "052c038eb8e0298c117c8d5164486075047f5a275cc2d43213459c0fea5e79c0"
+    },
+    {
+      "path": "sources/0/README.zh-CN.md",
+      "bytes": 2422,
+      "sha256": "b2af790d2cc33095580986318450c8ad5e2ba8a6884a398fcceaad2307f4ca80"
+    }
+  ],
+  "excluded": []
+}
